@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://johanbuket1-netizen.github.io/shakil-pakistan-electric-sanitary/sitemap.xml
