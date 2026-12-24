@@ -103,6 +103,20 @@ ul.tick{padding-left:20px;color:var(--muted);line-height:1.9;font-size:15px}
 <h1 id="h1">Our Portfolio — Sample Demos</h1>
 <p class="sub" id="sub">Yeh sab sample demos hain — dekhein aapki dukaan ke liye kya ban sakta hai. Category chunein, phir WhatsApp par baat karein.</p>
 <p class="sub ur" lang="ur" dir="rtl">یہ تمام نمونہ ڈیموز ہیں — زمرہ منتخب کریں اور واٹس ایپ پر بات کریں۔</p></section>
+<section style="max-width:1000px;margin:24px auto;padding:0 16px">
+<div id="pshow" style="position:relative;height:340px;border-radius:10px;overflow:hidden;border:2px solid #f5c451;box-shadow:0 12px 32px rgba(11,31,58,.35)"></div>
+<div style="text-align:center;margin-top:10px"><button onclick="pmove(-1)" style="padding:8px 18px;border:2px solid #f5c451;box-shadow:0 12px 32px rgba(11,31,58,.35);background:#fff;border-radius:6px;font-weight:700">‹ Pichla</button>
+<span id="pdots" style="margin:0 10px"></span>
+<button onclick="pmove(1)" style="padding:8px 18px;border:none;background:#f97316;color:#fff;border-radius:6px;font-weight:700">Agla ›</button></div></section>
+<script>
+var P=[["Electric Store Website — Sargodha","الیکٹرک اسٹور ویب سائٹ — سرگودھا","#0b1f3a","#f5c451"],["Sanitary Catalog — Lahore","سینیٹری کیٹلاگ — لاہور","#102a4c","#f5c451"],["Paint Estimator — Lalian","پینٹ اسٹیمیٹر — لالیاں","#0b1f3a","#7ee2a8"],["Google Profile Fix","گوگل پروفائل فکس","#132f52","#f5c451"],["Sheets Order Tracker","شیٹس آرڈر ٹریکر","#0b1f3a","#93c5fd"],["QR Menu & Cards","کیو آر مینو اور کارڈز","#102a4c","#f9a8d4"]];
+var pi=0,pt;
+function pshow(){var x=P[pi];document.getElementById('pshow').innerHTML='<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:'+x[2]+';text-align:center;padding:20px"><div style="font-size:13px;font-weight:800;color:'+x[3]+'">SAMPLE DEMO · '+(pi+1)+' / '+P.length+'</div><h2 style="margin:10px 0 4px;color:#fff">'+x[0]+'</h2><div style="font-family:Noto Nastaliq Urdu,serif;font-weight:700;font-size:22px;line-height:2.2;color:#fde68a">'+x[1]+'</div></div>';
+document.getElementById('pdots').innerHTML=P.map(function(_,i){return '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px;background:'+(i==pi?'#f97316':'#ddd')+'"></span>'}).join('');}
+function pmove(d){pi=(pi+d+P.length)%P.length;pshow();preset()}
+function preset(){clearInterval(pt);pt=setInterval(function(){pi=(pi+1)%P.length;pshow()},3500)}
+pshow();preset();
+</script>
 <div class="pf-tabs" role="tablist"><button class="pf-tab on" data-filter="all" onclick="filterPf(this)">All / Sab <span class="ur" lang="ur" dir="rtl">سب</span></button><button class="pf-tab" data-filter="websites" onclick="filterPf(this)">Websites <span class="ur" lang="ur" dir="rtl">ویب سائٹس</span></button><button class="pf-tab" data-filter="google" onclick="filterPf(this)">Google Profile <span class="ur" lang="ur" dir="rtl">گوگل پروفائل</span></button><button class="pf-tab" data-filter="sheets" onclick="filterPf(this)">Google Sheets <span class="ur" lang="ur" dir="rtl">گوگل شیٹس</span></button><button class="pf-tab" data-filter="qr" onclick="filterPf(this)">QR &amp; Cards <span class="ur" lang="ur" dir="rtl">کیو آر اور کارڈز</span></button></div>
 <p class="pf-count" id="pfCount">9 demos dikh rahe hain · <span class="ur" lang="ur" dir="rtl">9 نمونے</span></p>
 <div class="pf-grid" id="pfGrid">
