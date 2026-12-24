@@ -56,7 +56,7 @@ input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);
 .result{margin-top:20px;background:#263242;color:#fff;border-radius:6px;padding:20px;font-size:17px;line-height:1.7;display:none}
 table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:13px 16px;text-align:left;border-bottom:1px solid #ffe4cc;font-size:15px}
 ul.tick{padding-left:20px;color:var(--muted);line-height:1.9;font-size:15px}
-</style></head><body>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap');[dir=rtl],.ur-text,[lang=ur]{font-family:'Noto Nastaliq Urdu',serif!important;font-weight:600;line-height:2.1}</style></head><body>
 <header class="topbar">
 <button class="burger" onclick="document.body.classList.toggle('drawer')">☰ Menu</button>
 <div class="brand">SHAKIL <span>Digital</span><small>PAKISTAN</small></div>
@@ -94,7 +94,7 @@ else if(q.includes('service'))r='Services: store website, catalog, Google Maps s
 else if(q.includes('checkup')||q.includes('free'))r='FREE 10-point Google checkup ke liye dukaan ka naam aur sheher WhatsApp +92 346 6205933 par bhej dein.';
 else if(q.includes('paint')||q.includes('estimator'))r='Estimator se room size dal kar paint/cable ka andaza milta hai. Growth package mein shamil hai.';
 body.innerHTML+='<div class="msg bot">'+r+'</div>';body.scrollTop=body.scrollHeight;document.getElementById('chatq').value='';}
-function setLang(btn,l){document.querySelectorAll('.lang button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');
+function setLang(btn,l){document.querySelectorAll('.lang button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{e.style.fontFamily=l==='ur'?"'Noto Nastaliq Urdu',serif":'';e.style.fontWeight=l==='ur'?'600':'';e.style.lineHeight=l==='ur'?'2.1':'';e.dir=l==='ur'?'rtl':'ltr'});
 document.getElementById('h1').textContent=l==='ur'?'آج ہم آپ کی کیا مدد کر سکتے ہیں؟':'How can we help you today?';
 document.getElementById('sub').textContent=l==='ur'?'الیکٹرک، سینیٹری اور پینٹ دکانوں کے لیے ویب سائٹ، کیٹلاگ اور گوگل پہچان — ایک ہی پیکج میں۔':'Electric, sanitary aur paint dukaanon ke liye website, catalog aur Google pehchan — ek hi package mein. A simpler way in.';}
 document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();var p=b.parentElement;var was=p.classList.contains('open');document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'));if(!was)p.classList.add('open')});
