@@ -1,0 +1,36 @@
+name: Fix duplicate homepage
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Canonicalize homepage and pages
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root='https://johanbuket1-netizen.github.io/shakil-pakistan-electric-sanitary/'
+          for p in pathlib.Path('.').rglob('*'):
+              if p.is_dir() or '.github' in p.parts or '.git' in p.parts: continue
+              if p.suffix.lower() not in ('.html','.xml','.txt','.md','.js'): continue
+              t=p.read_text(errors='ignore'); o=t
+              t=t.replace('href="index.html"','href="./"')
+              t=t.replace(root+'index.html',root)
+              if p.suffix.lower()=='.html' and 'rel="canonical"' not in t:
+                  url=root if p.name=='index.html' else root+p.name
+                  tag=f'<link rel="canonical" href="{url}">'
+                  t,n=re.subn(r'(<meta name="viewport"[^>]*>)',r'\1\n'+tag,t,count=1)
+                  if not n: t=t.replace('</title>','</title>\n'+tag,1)
+              if t!=o:
+                  p.write_text(t); print('updated',p)
+          PY
+          rm -f .github/workflows/fix-duplicate.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --stat
+          git commit -m "Fix duplicate homepage: canonical root, update internal links and sitemap"
+          git push
